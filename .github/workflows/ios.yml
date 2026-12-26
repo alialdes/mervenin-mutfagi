@@ -1,0 +1,55 @@
+name: iOS
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'index.html', 'g*.js', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hazirla-ipa:
+    name: IPA (imzasız)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Projeyi üret
+        working-directory: ios
+        run: mkdir -p oyun && cp ../index.html ../g?.js oyun/ && xcodegen
+      - name: iPhone için derle
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project MerveMutfak.xcodeproj -target MerveMutfak -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/cikti" build | tail -40
+          mkdir -p Payload && cp -R cikti/Release-iphoneos/MerveMutfak.app Payload/
+          ls -la Payload/MerveMutfak.app Payload/MerveMutfak.app/oyun
+          zip -qry Mervenin-Mutfagi-iOS-imzasiz.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa, path: ios/*.ipa, if-no-files-found: error }
+  dene:
+    name: Simülatörde dene
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Projeyi üret
+        working-directory: ios
+        run: mkdir -p oyun && cp ../index.html ../g?.js oyun/ && xcodegen
+      - name: Oyunu iPhone simülatöründe oynat
+        working-directory: ios
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available | grep -E '^ +iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl list devices available | grep "$ID"
+          xcodebuild test -project MerveMutfak.xcodeproj -scheme MerveMutfak -destination "id=$ID" \
+            -resultBundlePath Sonuc.xcresult CODE_SIGNING_ALLOWED=NO | tail -60
+      - name: Ekran görüntülerini çıkar
+        if: always()
+        working-directory: ios
+        run: xcrun xcresulttool export attachments --path Sonuc.xcresult --output-path goruntu || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: goruntu, path: ios/goruntu }

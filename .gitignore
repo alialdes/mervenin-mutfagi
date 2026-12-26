@@ -2,3 +2,9 @@
 cizim/cikti/
 android/bin/
 android/obj/
+ios/oyun/
+ios/Uretilen/
+ios/*.xcodeproj/
+ios/cikti/
+ios/Payload/
+*.ipa

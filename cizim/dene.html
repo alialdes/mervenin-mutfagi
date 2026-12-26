@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><script>
+// Deneme: oyunu açar, adımları parmak gibi oynar. ?o=tarif,adım ile oraya atlar.
+(async()=>{let t=await(await fetch('/index.html')).text();t=t.replace('<head>','<head><base href="/"><script>window.HATA=[];window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);addEventListener("error",e=>HATA.push(e.message));addEventListener("unhandledrejection",e=>HATA.push(String(e.reason)))<\/script><script src="/cizim/dene.js"><\/script>').replace('/* açılış */','Object.assign(window,{TAR,basla,DG,getO:()=>O,adim,liste,ev,dolap});');document.open();document.write(t);document.close()})()
+</script>

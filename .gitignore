@@ -1,0 +1,4 @@
+*.apk
+cizim/cikti/
+android/bin/
+android/obj/

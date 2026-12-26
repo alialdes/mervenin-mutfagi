@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MerveMutfak</RootNamespace>
+    <ApplicationId>com.kuzeyler.mervemutfak</ApplicationId>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>1.2</ApplicationDisplayVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Oyunun kendisi: üst klasördeki index.html ve g0…g7.js -->
+    <AndroidAsset Include="..\index.html" Link="Assets\index.html" />
+    <AndroidAsset Include="..\g*.js" Link="Assets\%(Filename)%(Extension)" />
+    <AndroidResource Include="..\cizim\son\ikon.webp" Link="Resources\drawable\ikon.webp" />
+  </ItemGroup>
+</Project>

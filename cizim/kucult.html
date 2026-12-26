@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Küçült</title><script>
+// cikti/*.webp -> son/*.webp : gölge kumunu yumuşat, saydamlığı basamakla
+const kucult=async n=>{const i=new Image();i.src='cikti/'+n+'.webp?'+Math.random();await i.decode();let w=i.naturalWidth,h=i.naturalHeight;const c=document.createElement('canvas');if(/_b$/.test(n)&&w>=520){h=Math.round(440*h/w);w=440}c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data,N=w*h;
+ const ku=new Uint8Array(N),g=new Uint8Array(N);for(let j=0;j<N;j++)ku[j]=p[j*4+3]>172?1:0;
+ for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){let v=1;for(let a=-2;a<=2&&v;a++)for(let b=-2;b<=2;b++){const u=X+b,t=Y+a;if(u>=0&&t>=0&&u<w&&t<h&&ku[t*w+u]){v=0;break}}g[Y*w+X]=v}
+ let A=new Float32Array(N),W=new Float32Array(N);for(let j=0;j<N;j++)if(g[j]){A[j]=p[j*4+3];W[j]=1}
+ const bl=(s,dx,dy)=>{const o=new Float32Array(N),R=4;for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){let t=0;for(let k=-R;k<=R;k++){const u=X+k*dx,v=Y+k*dy;if(u>=0&&v>=0&&u<w&&v<h)t+=s[v*w+u]}o[Y*w+X]=t}return o};
+ for(let k=0;k<2;k++){A=bl(bl(A,1,0),0,1);W=bl(bl(W,1,0),0,1)}
+ for(let j=0;j<N;j++){const q=j*4;if(g[j]){const X=j%w,Y=(j-X)/w,e=Math.min(X,Y,w-1-X,h-1-Y)/(w*.13),k=e>=1?1:e*e*(3-2*e);let a=Math.round(A[j]/W[j]*k/4)*4;if(a<4)a=0;p[q]=a?52:0;p[q+1]=a?28:0;p[q+2]=a?24:0;p[q+3]=a}else if(p[q+3]>244)p[q+3]=255}
+ x.putImageData(d,0,0);const b=await new Promise(r=>c.toBlob(r,'image/webp',/^merve/.test(n)?.9:.82));await fetch('/son/'+n+'.webp',{method:'POST',body:b});return b.size};
+const hepsi=async l=>{window.T=0;window.K=0;for(const n of l){T+=await kucult(n);K++}window.BIT=1};
+</script>

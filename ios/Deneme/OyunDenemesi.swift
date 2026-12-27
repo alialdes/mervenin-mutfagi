@@ -44,12 +44,23 @@ final class OyunDenemesi: XCTestCase {
         sleep(1)
         app.webViews.buttons["Geri dön"].tap()
 
+        // 1.3: albüm, mutfağını süsle, serbest mutfak
+        for (i, ad) in ["Albüm", "Mutfağım", "Serbest mutfak"].enumerated() {
+            let d = app.webViews.buttons[ad]
+            XCTAssertTrue(d.waitForExistence(timeout: 10), "\(ad) düğmesi yok")
+            d.tap()
+            sleep(2)
+            goruntu("7-\(i + 1)-\(ad)")
+            app.webViews.buttons["Geri dön"].tap()
+            XCTAssertTrue(oyna.waitForExistence(timeout: 10))
+        }
+
         let gnc = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Güncelle'")).firstMatch
         XCTAssertTrue(gnc.waitForExistence(timeout: 10))
         gnc.tap()
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 30), "Güncelle Safari'yi açmadı")
         sleep(6)
-        goruntu("7-guncelle")
+        goruntu("8-guncelle")
     }
 }

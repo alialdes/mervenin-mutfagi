@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application android:label="Merve'nin Mutfağı" android:icon="@mipmap/simge" android:theme="@style/Oyun" android:allowBackup="true" android:enableOnBackInvokedCallback="false" />
+  <!-- Telefonun metin okuma sesini görebilmek için (Android 11+) -->
+  <queries>
+    <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+  </queries>
 </manifest>

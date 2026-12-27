@@ -1,12 +1,22 @@
 # Merve'nin Mutfağı
 
-7–10 yaş için Türkçe yemek yapma oyunu. 12 tarif: malzeme seçme, doğrama, karıştırma, pişirme ve misafirlere servis; aralarda sayma ve toplama soruları.
+7–10 yaş için Türkçe yemek yapma oyunu. 18 tarif: malzeme seçme ve yıkama, doğrama, karıştırma, pişirme, bulaşık ve misafirlere servis; aralarda sayı soruları.
+
+- **Zorluk:** Kolay (toplama), Orta (çarpma), Zor (bölme, kesir, para üstü).
+- **Devam et:** yarım kalan tarif kaldığı adımdan sürer.
+- **Albüm:** son 40 yemek saklanır.
+- **Serbest mutfak:** görev olmadan süsleme.
+- **Mutfağım:** toplanan yıldızlarla duvar, perde, tabak rengi ve tezgâh süsü açılır.
+- **Evde yap:** her yemeğin ölçülü gerçek tarifi; büyükle yapılacak adımlar işaretlidir.
+- **Merve konuşur:** yazılar telefonun kendi Türkçe sesiyle okunur.
 
 İnternet gerektirmez. Uygulamanın internet izni yoktur; ana ekrandaki **Güncelle** düğmesi yalnız bu sayfanın sürümler bölümünü telefonun tarayıcısında açar.
 
 ## Android telefona kurmak
 
 [Sürümler](../../releases/latest) sayfasından en son `Mervenin-Mutfagi-x.y.apk` dosyasını indirip açın (Android 8 ve üstü; "bilinmeyen kaynaklara izin ver" istenebilir). Yeni sürüm eskisinin üstüne kurulur, yıldızlar kaybolmaz.
+
+**Merve konuşmuyorsa** telefonda Türkçe ses paketi yoktur: Ayarlar’da "Metin okuma" (metin‑konuşma) bölümünden Türkçe sesi indirin, sonra oyunu kapatıp açın.
 
 ## iPhone'a kurmak
 
